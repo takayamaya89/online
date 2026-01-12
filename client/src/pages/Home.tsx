@@ -30,7 +30,8 @@ export default function Home() {
         <svg
           className="absolute inset-0 w-full h-full"
           style={{
-            opacity: 1,
+            opacity: 0.3,
+            pointerEvents: 'none',
           }}
         >
           <defs>
@@ -48,19 +49,19 @@ export default function Home() {
             </filter>
           </defs>
 
-          {/* Animated Diagonal Lines - VISIBLE */}
+          {/* Animated Diagonal Lines - PALE, BEHIND TEXT */}
           <g filter="url(#glow)">
-            <line x1="0" y1="0" x2="100%" y2="100%" stroke="url(#neonGradient)" strokeWidth="3" opacity="0.8">
-              <animate attributeName="opacity" values="0.4;0.9;0.4" dur="4s" repeatCount="indefinite" />
+            <line x1="0" y1="0" x2="100%" y2="100%" stroke="url(#neonGradient)" strokeWidth="3" opacity="0.3">
+              <animate attributeName="opacity" values="0.15;0.4;0.15" dur="4s" repeatCount="indefinite" />
             </line>
-            <line x1="100%" y1="0" x2="0" y2="100%" stroke="url(#neonGradient)" strokeWidth="3" opacity="0.8">
-              <animate attributeName="opacity" values="0.4;0.9;0.4" dur="4s" repeatCount="indefinite" />
+            <line x1="100%" y1="0" x2="0" y2="100%" stroke="url(#neonGradient)" strokeWidth="3" opacity="0.3">
+              <animate attributeName="opacity" values="0.15;0.4;0.15" dur="4s" repeatCount="indefinite" />
             </line>
-            <line x1="50%" y1="0" x2="50%" y2="100%" stroke="#00D9FF" strokeWidth="2" opacity="0.6">
-              <animate attributeName="opacity" values="0.3;0.8;0.3" dur="3s" repeatCount="indefinite" />
+            <line x1="50%" y1="0" x2="50%" y2="100%" stroke="#00D9FF" strokeWidth="2" opacity="0.15">
+              <animate attributeName="opacity" values="0.08;0.2;0.08" dur="3s" repeatCount="indefinite" />
             </line>
-            <line x1="0" y1="50%" x2="100%" y2="50%" stroke="#FF006E" strokeWidth="2" opacity="0.6">
-              <animate attributeName="opacity" values="0.3;0.8;0.3" dur="3.5s" repeatCount="indefinite" />
+            <line x1="0" y1="50%" x2="100%" y2="50%" stroke="#FF006E" strokeWidth="2" opacity="0.15">
+              <animate attributeName="opacity" values="0.08;0.2;0.08" dur="3.5s" repeatCount="indefinite" />
             </line>
           </g>
 
