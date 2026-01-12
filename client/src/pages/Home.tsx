@@ -83,35 +83,7 @@ export default function Home() {
           </circle>
         </svg>
 
-        {/* Floating Lines - BARELY VISIBLE, JUST A HINT */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div
-            className="absolute w-full h-px bg-gradient-to-r from-transparent via-neon-cyan to-transparent"
-            style={{
-              top: '65%',
-              animation: 'float-line 8s linear infinite',
-              opacity: 0.04,
-            }}
-          />
-          <div
-            className="absolute w-full h-px bg-gradient-to-r from-transparent via-neon-magenta to-transparent"
-            style={{
-              top: '72%',
-              animation: 'float-line 10s linear infinite',
-              animationDelay: '2s',
-              opacity: 0.03,
-            }}
-          />
-          <div
-            className="absolute w-full h-px bg-gradient-to-r from-transparent via-neon-lime to-transparent"
-            style={{
-              top: '79%',
-              animation: 'float-line 12s linear infinite',
-              animationDelay: '4s',
-              opacity: 0.03,
-            }}
-          />
-        </div>
+
 
         {/* Pulsing Dots - LARGE AND BRIGHT */}
         {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => {
