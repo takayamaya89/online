@@ -31,19 +31,24 @@ export default function Home() {
           <div className="absolute bottom-32 right-20 w-1 h-40 border-l-2 border-neon-magenta opacity-50 animate-pulse" style={{ animationDelay: '0.5s' }}></div>
         </div>
 
-        <div className="relative z-10 max-w-2xl text-center fade-in-animation">
+        <div className="relative z-10 max-w-3xl text-center fade-in-animation">
           {/* Service Line */}
-          <div className="uppercase-tight text-text-gray mb-8">
+          <div className="uppercase-tight text-text-gray mb-6">
             НЕ ВЕБИНАР, А
           </div>
 
           {/* Format Name */}
-          <h1 className="text-5xl md:text-7xl font-mono font-bold mb-6 neon-glow">
+          <h1 className="text-6xl md:text-8xl font-mono font-bold mb-8 neon-glow leading-tight">
             ЧЕСТНЫЙ<br />РАЗГОВОР
           </h1>
 
+          {/* Topic Label */}
+          <div className="uppercase-tight text-text-gray mb-8">
+            НА ТЕМУ:
+          </div>
+
           {/* Main Headline */}
-          <h2 className="text-3xl md:text-5xl font-mono font-bold mb-8 leading-tight">
+          <h2 className="text-4xl md:text-6xl font-mono font-bold mb-12 leading-tight">
             МЕНЯ ЗА*БАЛО<br />ПАХАТЬ БЕЗ<br />РЕЗУЛЬТАТА
           </h2>
 
