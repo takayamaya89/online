@@ -83,32 +83,32 @@ export default function Home() {
           </circle>
         </svg>
 
-        {/* Floating Lines - BELOW TEXT, LESS BRIGHT */}
+        {/* Floating Lines - BARELY VISIBLE, JUST A HINT */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <div
-            className="absolute w-full h-1 bg-gradient-to-r from-transparent via-neon-cyan to-transparent"
+            className="absolute w-full h-px bg-gradient-to-r from-transparent via-neon-cyan to-transparent"
             style={{
               top: '65%',
               animation: 'float-line 8s linear infinite',
-              opacity: 0.15,
+              opacity: 0.04,
             }}
           />
           <div
-            className="absolute w-full h-1 bg-gradient-to-r from-transparent via-neon-magenta to-transparent"
+            className="absolute w-full h-px bg-gradient-to-r from-transparent via-neon-magenta to-transparent"
             style={{
               top: '72%',
               animation: 'float-line 10s linear infinite',
               animationDelay: '2s',
-              opacity: 0.12,
+              opacity: 0.03,
             }}
           />
           <div
-            className="absolute w-full h-1 bg-gradient-to-r from-transparent via-neon-lime to-transparent"
+            className="absolute w-full h-px bg-gradient-to-r from-transparent via-neon-lime to-transparent"
             style={{
               top: '79%',
               animation: 'float-line 12s linear infinite',
               animationDelay: '4s',
-              opacity: 0.12,
+              opacity: 0.03,
             }}
           />
         </div>
