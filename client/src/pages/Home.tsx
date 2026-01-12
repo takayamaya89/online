@@ -10,7 +10,7 @@
  * - No rounded corners, sharp edges, honest design
  */
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 export default function Home() {
   const [isFormOpen, setIsFormOpen] = useState(false);
@@ -27,8 +27,8 @@ export default function Home() {
       {/* Hero Section */}
       <section className="relative min-h-screen flex flex-col items-center justify-center px-4 md:px-8 py-20 md:py-0">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-20 left-10 w-1 h-32 border-l-2 border-neon-cyan opacity-30"></div>
-          <div className="absolute bottom-32 right-20 w-1 h-40 border-l-2 border-neon-magenta opacity-30"></div>
+          <div className="absolute top-20 left-10 w-1 h-32 border-l-2 border-neon-cyan opacity-50 animate-pulse"></div>
+          <div className="absolute bottom-32 right-20 w-1 h-40 border-l-2 border-neon-magenta opacity-50 animate-pulse" style={{ animationDelay: '0.5s' }}></div>
         </div>
 
         <div className="relative z-10 max-w-2xl text-center fade-in-animation">
@@ -131,32 +131,32 @@ export default function Home() {
           </h3>
 
           <div className="space-y-6">
-            <div className="p-6 border-2 border-neon-cyan">
+            <div className="p-6 border-2 border-neon-cyan glow-box">
               <p className="text-lg">
                 — Я всё делаю сам, я — узкое горлышко своего проекта.
               </p>
             </div>
 
-            <div className="p-6 border-2 border-neon-magenta">
+            <div className="p-6 border-2 border-neon-magenta glow-box" style={{ animationDelay: '0.3s' }}>
               <p className="text-lg">
                 — Мой доход замер, хотя я учусь и работаю больше всех.
               </p>
             </div>
 
-            <div className="p-6 border-2 border-neon-lime">
+            <div className="p-6 border-2 border-neon-lime glow-box" style={{ animationDelay: '0.6s' }}>
               <p className="text-lg">
                 — Я знаю про ИИ, но он не экономит моё время, а только добавляет хаоса.
               </p>
             </div>
 
-            <div className="p-6 border-2 border-neon-cyan">
+            <div className="p-6 border-2 border-neon-cyan glow-box" style={{ animationDelay: '0.9s' }}>
               <p className="text-lg">
                 — Результат нестабилен: сегодня густо, завтра пусто.
               </p>
             </div>
           </div>
 
-          <div className="mt-16 p-8 bg-secondary border-2 border-text-dark">
+          <div className="mt-16 p-8 bg-secondary border-2 border-text-dark glow-box">
             <p className="text-lg leading-relaxed">
               Если внутри что-то откликнулось —
               <br />
@@ -224,16 +224,30 @@ export default function Home() {
 
 /**
  * Background Animation Component
- * Creates animated neon lines and dots in the background
+ * Creates animated neon lines, dots, and scan effects in the background
  */
 function BackgroundAnimation() {
+  const [dots, setDots] = useState<Array<{ id: number; x: number; y: number; color: string; delay: number }>>([]);
+
+  useEffect(() => {
+    const colors = ['#00D9FF', '#FF006E', '#39FF14'];
+    const newDots = Array.from({ length: 8 }, (_, i) => ({
+      id: i,
+      x: Math.random() * 100,
+      y: Math.random() * 100,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      delay: Math.random() * 2,
+    }));
+    setDots(newDots);
+  }, []);
+
   return (
     <div className="fixed inset-0 pointer-events-none overflow-hidden">
-      {/* Animated Lines */}
+      {/* Animated SVG Background */}
       <svg
         className="absolute inset-0 w-full h-full"
         style={{
-          opacity: 0.1,
+          opacity: 0.15,
         }}
       >
         <defs>
@@ -242,20 +256,86 @@ function BackgroundAnimation() {
             <stop offset="50%" stopColor="#FF006E" />
             <stop offset="100%" stopColor="#39FF14" />
           </linearGradient>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="3" result="coloredBlur" />
+            <feMerge>
+              <feMergeNode in="coloredBlur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
         </defs>
 
-        {/* Diagonal Lines */}
-        <line x1="0" y1="0" x2="100%" y2="100%" stroke="url(#neonGradient)" strokeWidth="1" />
-        <line x1="100%" y1="0" x2="0" y2="100%" stroke="url(#neonGradient)" strokeWidth="1" />
-        <line x1="50%" y1="0" x2="50%" y2="100%" stroke="#00D9FF" strokeWidth="1" />
-        <line x1="0" y1="50%" x2="100%" y2="50%" stroke="#FF006E" strokeWidth="1" />
+        {/* Animated Diagonal Lines */}
+        <g filter="url(#glow)">
+          <line x1="0" y1="0" x2="100%" y2="100%" stroke="url(#neonGradient)" strokeWidth="2" opacity="0.6" />
+          <line x1="100%" y1="0" x2="0" y2="100%" stroke="url(#neonGradient)" strokeWidth="2" opacity="0.6" />
+          <line x1="50%" y1="0" x2="50%" y2="100%" stroke="#00D9FF" strokeWidth="1.5" opacity="0.4" />
+          <line x1="0" y1="50%" x2="100%" y2="50%" stroke="#FF006E" strokeWidth="1.5" opacity="0.4" />
+        </g>
+
+        {/* Animated Circles */}
+        <circle cx="20%" cy="20%" r="3" fill="#00D9FF" opacity="0.3" filter="url(#glow)">
+          <animate attributeName="r" values="3;8;3" dur="3s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0.3;0.8;0.3" dur="3s" repeatCount="indefinite" />
+        </circle>
+        <circle cx="80%" cy="30%" r="3" fill="#FF006E" opacity="0.3" filter="url(#glow)">
+          <animate attributeName="r" values="3;8;3" dur="3.5s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0.3;0.8;0.3" dur="3.5s" repeatCount="indefinite" />
+        </circle>
+        <circle cx="30%" cy="80%" r="3" fill="#39FF14" opacity="0.3" filter="url(#glow)">
+          <animate attributeName="r" values="3;8;3" dur="4s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0.3;0.8;0.3" dur="4s" repeatCount="indefinite" />
+        </circle>
+        <circle cx="70%" cy="70%" r="3" fill="#00D9FF" opacity="0.3" filter="url(#glow)">
+          <animate attributeName="r" values="3;8;3" dur="3.2s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0.3;0.8;0.3" dur="3.2s" repeatCount="indefinite" />
+        </circle>
       </svg>
 
-      {/* Pulsing Dots */}
-      <div className="absolute top-1/4 left-1/4 w-2 h-2 bg-neon-cyan rounded-full pulse-neon"></div>
-      <div className="absolute top-1/3 right-1/4 w-2 h-2 bg-neon-magenta rounded-full pulse-neon" style={{ animationDelay: '0.5s' }}></div>
-      <div className="absolute bottom-1/4 left-1/3 w-2 h-2 bg-neon-lime rounded-full pulse-neon" style={{ animationDelay: '1s' }}></div>
-      <div className="absolute bottom-1/3 right-1/3 w-2 h-2 bg-neon-cyan rounded-full pulse-neon" style={{ animationDelay: '1.5s' }}></div>
+      {/* Pulsing Dot Elements */}
+      {dots.map((dot) => (
+        <div
+          key={dot.id}
+          className="absolute w-3 h-3 rounded-full pulse-neon"
+          style={{
+            left: `${dot.x}%`,
+            top: `${dot.y}%`,
+            backgroundColor: dot.color,
+            animationDelay: `${dot.delay}s`,
+            boxShadow: `0 0 15px ${dot.color}, 0 0 30px ${dot.color}`,
+          }}
+        />
+      ))}
+
+      {/* Floating Lines Animation */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div
+          className="absolute w-full h-1 bg-gradient-to-r from-transparent via-neon-cyan to-transparent"
+          style={{
+            top: '25%',
+            animation: 'float-line 8s linear infinite',
+            opacity: 0.3,
+          }}
+        />
+        <div
+          className="absolute w-full h-1 bg-gradient-to-r from-transparent via-neon-magenta to-transparent"
+          style={{
+            top: '50%',
+            animation: 'float-line 10s linear infinite',
+            animationDelay: '2s',
+            opacity: 0.2,
+          }}
+        />
+        <div
+          className="absolute w-full h-1 bg-gradient-to-r from-transparent via-neon-lime to-transparent"
+          style={{
+            top: '75%',
+            animation: 'float-line 12s linear infinite',
+            animationDelay: '4s',
+            opacity: 0.2,
+          }}
+        />
+      </div>
     </div>
   );
 }
@@ -279,7 +359,7 @@ function RegistrationModal({ onClose }: { onClose: () => void }) {
 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-      <div className="bg-background border-2 border-neon-cyan p-8 md:p-12 max-w-md w-full">
+      <div className="bg-background border-2 border-neon-cyan p-8 md:p-12 max-w-md w-full glow-box">
         {submitted ? (
           <div className="text-center">
             <h3 className="text-2xl font-mono font-bold mb-4 neon-glow">
@@ -301,7 +381,7 @@ function RegistrationModal({ onClose }: { onClose: () => void }) {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="w-full px-4 py-3 bg-input border-2 border-border text-foreground placeholder-text-gray focus:border-neon-cyan focus:outline-none"
+                className="w-full px-4 py-3 bg-input border-2 border-border text-foreground placeholder-text-gray focus:border-neon-cyan focus:outline-none transition-colors"
               />
               <button
                 type="submit"
@@ -312,7 +392,7 @@ function RegistrationModal({ onClose }: { onClose: () => void }) {
             </form>
             <button
               onClick={onClose}
-              className="mt-4 w-full text-center text-sm text-text-gray hover:text-text-dark"
+              className="mt-4 w-full text-center text-sm text-text-gray hover:text-text-dark transition-colors"
             >
               Закрыть
             </button>

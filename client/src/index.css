@@ -162,48 +162,87 @@
 
 @keyframes neon-glow {
   0%, 100% {
-    text-shadow: 0 0 10px rgba(0, 217, 255, 0.5), 0 0 20px rgba(0, 217, 255, 0.3);
+    text-shadow: 0 0 15px rgba(0, 217, 255, 0.7), 0 0 30px rgba(0, 217, 255, 0.5), 0 0 50px rgba(0, 217, 255, 0.3);
   }
   50% {
-    text-shadow: 0 0 20px rgba(0, 217, 255, 0.8), 0 0 40px rgba(0, 217, 255, 0.5);
+    text-shadow: 0 0 30px rgba(0, 217, 255, 1), 0 0 60px rgba(0, 217, 255, 0.8), 0 0 90px rgba(0, 217, 255, 0.5);
   }
 }
 
 @keyframes neon-glow-magenta {
   0%, 100% {
-    text-shadow: 0 0 10px rgba(255, 0, 110, 0.5), 0 0 20px rgba(255, 0, 110, 0.3);
+    text-shadow: 0 0 15px rgba(255, 0, 110, 0.7), 0 0 30px rgba(255, 0, 110, 0.5), 0 0 50px rgba(255, 0, 110, 0.3);
   }
   50% {
-    text-shadow: 0 0 20px rgba(255, 0, 110, 0.8), 0 0 40px rgba(255, 0, 110, 0.5);
+    text-shadow: 0 0 30px rgba(255, 0, 110, 1), 0 0 60px rgba(255, 0, 110, 0.8), 0 0 90px rgba(255, 0, 110, 0.5);
   }
 }
 
 @keyframes pulse-neon {
   0%, 100% {
-    opacity: 0.6;
+    opacity: 0.3;
+    box-shadow: 0 0 5px currentColor;
   }
   50% {
     opacity: 1;
+    box-shadow: 0 0 20px currentColor, 0 0 40px currentColor;
   }
 }
 
 @keyframes float-line {
   0% {
     transform: translateX(-100%);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
   }
   100% {
     transform: translateX(100vw);
+    opacity: 0;
   }
 }
 
 @keyframes fade-in-glow {
   from {
     opacity: 0;
-    filter: blur(10px);
+    filter: blur(15px);
   }
   to {
     opacity: 1;
     filter: blur(0);
+  }
+}
+
+@keyframes float-up {
+  0% {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes glow-box {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(0, 217, 255, 0.3), inset 0 0 10px rgba(0, 217, 255, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(0, 217, 255, 0.6), inset 0 0 15px rgba(0, 217, 255, 0.2);
+  }
+}
+
+@keyframes scan-line {
+  0% {
+    top: -100%;
+  }
+  100% {
+    top: 100%;
   }
 }
 
@@ -251,11 +290,11 @@
   
   /* Neo-Brutalism Components */
   .neon-glow {
-    animation: neon-glow 2s ease-in-out infinite;
+    animation: neon-glow 1.5s ease-in-out infinite;
   }
   
   .neon-glow-magenta {
-    animation: neon-glow-magenta 2s ease-in-out infinite;
+    animation: neon-glow-magenta 1.5s ease-in-out infinite;
   }
   
   .neon-button {
@@ -265,19 +304,25 @@
     background: transparent;
     cursor: pointer;
     transition: all 0.3s ease;
-    box-shadow: 0 0 10px rgba(0, 217, 255, 0.3);
+    box-shadow: 0 0 15px rgba(0, 217, 255, 0.5), inset 0 0 0px rgba(0, 217, 255, 0);
+    animation: glow-box 2s ease-in-out infinite;
   }
   
   .neon-button:hover {
-    box-shadow: 0 0 20px rgba(0, 217, 255, 0.8), inset 0 0 20px rgba(0, 217, 255, 0.1);
-    background: rgba(0, 217, 255, 0.05);
+    box-shadow: 0 0 30px rgba(0, 217, 255, 1), inset 0 0 20px rgba(0, 217, 255, 0.2);
+    background: rgba(0, 217, 255, 0.08);
+    animation: none;
   }
   
   .neon-button:active {
-    box-shadow: 0 0 30px rgba(0, 217, 255, 1), inset 0 0 30px rgba(0, 217, 255, 0.2);
+    box-shadow: 0 0 40px rgba(0, 217, 255, 1), inset 0 0 30px rgba(0, 217, 255, 0.3);
   }
   
   .fade-in-animation {
-    animation: fade-in-glow 0.8s ease-out;
+    animation: fade-in-glow 0.8s ease-out, float-up 0.8s ease-out;
+  }
+  
+  .glow-box {
+    animation: glow-box 2s ease-in-out infinite;
   }
 }
